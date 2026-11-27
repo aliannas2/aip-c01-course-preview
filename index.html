@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-course-page="learn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIP-C01 hands-on lessons and timed module quizzes.">
+  <meta name="theme-color" content="#142032">
+  <title>AIP-C01 Course Prep</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./course.css">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
+  <script defer src="./share-loader.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h3l2-5 3 10 2-5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><strong>AIP-C01</strong><span class="brand-name">Course Prep</span></div>
+      </div>
+      <a id="exam-link" class="course-nav" hidden>Exam practice</a>
+    </div>
+  </header>
+  <main id="share-panel" class="gate workspace">
+    <section class="question-card start-card" aria-labelledby="share-title">
+      <h1 id="share-title">AIP-C01 course prep</h1>
+      <p id="share-message" role="status">Open the complete invitation link to start.</p>
+      <noscript><p>Enable JavaScript to open the course.</p></noscript>
+    </section>
+  </main>
+
+  <div id="course-app" class="course-layout" hidden>
+    <aside class="course-sidebar" aria-label="Course modules">
+      <div class="sidebar-heading">
+        <h2>Course modules</h2>
+        <p id="overall-progress"></p>
+        <progress id="overall-bar" aria-label="Course video progress"></progress>
+      </div>
+      <ol id="module-list" class="module-list"></ol>
+    </aside>
+
+    <main class="course-main">
+      <div class="mobile-modules">
+        <label for="module-select">Course module</label>
+        <div class="select-wrap"><select id="module-select"></select></div>
+      </div>
+      <section class="module-header" aria-labelledby="module-title">
+        <div>
+          <p id="module-label" class="module-label"></p>
+          <h1 id="module-title" tabindex="-1"></h1>
+          <p id="module-summary" class="module-summary"></p>
+          <p id="module-status" class="module-status"></p>
+        </div>
+        <a id="module-quiz" class="button button-primary">Take module quiz</a>
+      </section>
+
+      <div class="lesson-workspace">
+        <section class="lesson-detail" aria-labelledby="lesson-title">
+          <div id="lesson-player" class="lesson-player"></div>
+          <div class="lesson-info">
+            <h2 id="lesson-title" tabindex="-1"></h2>
+            <p id="lesson-channel" class="lesson-channel"></p>
+            <p id="lesson-description" class="lesson-description" hidden></p>
+            <div class="lesson-actions">
+              <button id="complete-lesson" class="button button-secondary" type="button" aria-pressed="false">Mark complete</button>
+              <a id="open-youtube" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <button id="next-lesson" class="button button-secondary" type="button">Next lesson</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="playlist" aria-labelledby="playlist-title">
+          <div class="playlist-heading">
+            <h2 id="playlist-title">Lessons</h2>
+            <p id="lesson-progress" aria-live="polite"></p>
+          </div>
+          <ol id="lesson-list"></ol>
+        </section>
+      </div>
+
+      <section class="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">What to practice</h2>
+        <ul id="module-skills"></ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
