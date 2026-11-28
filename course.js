@@ -136,6 +136,7 @@
     poster.addEventListener("click", () => {
       const frame = document.createElement("iframe");
       frame.src = `https://www.youtube-nocookie.com/embed/${lesson.id}?autoplay=1&rel=0`;
+      if (lesson.startSeconds !== undefined) frame.src += `&start=${lesson.startSeconds}&end=${lesson.endSeconds}`;
       frame.title = lesson.title;
       frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
@@ -152,7 +153,9 @@
     const description = byId("lesson-description");
     description.textContent = selectedLesson.description;
     description.hidden = !selectedLesson.description;
-    byId("open-youtube").href = `https://www.youtube.com/watch?v=${selectedLesson.id}`;
+    const youtube = new URL(`https://www.youtube.com/watch?v=${selectedLesson.id}`);
+    if (selectedLesson.startSeconds !== undefined) youtube.searchParams.set("t", selectedLesson.startSeconds);
+    byId("open-youtube").href = youtube.href;
     showPlayer(selectedLesson);
     renderLessons();
   }
