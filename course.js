@@ -105,9 +105,10 @@
   function renderLessons() {
     lessonList.replaceChildren(...selectedModule.videos.map((video, index) => {
       const done = progress.completed.has(video.id);
+      const instructor = video.instructorGroup === "Gap-Filler" ? video.channel : (video.instructorGroup ?? video.channel);
       return listButton({
         style: "lesson", index, title: video.title, current: video === selectedLesson, done,
-        metadata: duration(video.minutes) + (done ? " · Complete" : ""),
+        metadata: [duration(video.minutes), instructor, done ? "Complete" : ""].filter(Boolean).join(" · "),
         onClick: () => selectLesson(video)
       });
     }));
