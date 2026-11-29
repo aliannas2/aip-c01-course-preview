@@ -51,6 +51,9 @@
 .lesson-number.done { color: var(--green); font-weight: 750; }
 .skills { padding: 17px 20px; margin-top: 18px; }
 .skills ul { margin: 9px 0 0; padding-inline-start: 19px; display: grid; gap: 6px; color: var(--muted); line-height: 1.48; }
+.study-notes { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--border); display: grid; gap: 15px; }
+.study-note-group h3 { margin: 0; font-size: .95rem; color: var(--accent-ink); }
+.study-note-group li strong { color: var(--ink); font-weight: 650; }
 
 @media (max-width: 1130px) {
   .course-layout { grid-template-columns: 248px minmax(0, 1fr); }

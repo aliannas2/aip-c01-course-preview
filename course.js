@@ -157,6 +157,30 @@
     renderLessons();
   }
 
+  function renderNotes(groups = []) {
+    const container = byId("module-notes");
+    container.hidden = !groups.length;
+    container.replaceChildren(...groups.map(group => {
+      const block = document.createElement("div");
+      block.className = "study-note-group";
+      const heading = document.createElement("h3");
+      heading.textContent = group.title;
+      const list = document.createElement("ul");
+      list.replaceChildren(...group.items.map(entry => {
+        const item = document.createElement("li");
+        if (entry.label) {
+          const strong = document.createElement("strong");
+          strong.textContent = `${entry.label}: `;
+          item.append(strong);
+        }
+        item.append(entry.text);
+        return item;
+      }));
+      block.append(heading, list);
+      return block;
+    }));
+  }
+
   function renderModule() {
     const minutes = selectedModule.videos.reduce((sum, video) => sum + video.minutes, 0);
     const index = modules.indexOf(selectedModule);
@@ -172,6 +196,7 @@
       item.textContent = skill;
       return item;
     }));
+    renderNotes(selectedModule.notes);
     let quizState;
     try { quizState = JSON.parse(localStorage.getItem(`${previewPrefix}-${selectedModule.id}`)); }
     catch { /* An unavailable or invalid attempt does not block the course. */ }
