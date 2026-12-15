@@ -276,6 +276,7 @@
     byId("feedback-title").textContent = reviewed ? (submitted ? (correct ? "Correct" : "Incorrect") : "Unanswered") : "";
     byId("answer-key").textContent = reviewed ? `Answer key · ${question.answer.join(", ")}` : "";
     byId("explanation").textContent = reviewed ? question.explanation : "";
+    if (config.tutorEnabled) window.AIP_TUTOR.showFeedback(question, submitted);
     if (discussion && window.AIP_DISCUSSIONS) {
       const current = reviewed && question.discussion ? question : null;
       if (current !== discussionQuestion) {

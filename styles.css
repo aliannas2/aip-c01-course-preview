@@ -114,6 +114,11 @@ legend { margin: 0 0 12px; padding: 0; font-size: .9rem; font-weight: 750; color
 .feedback p:last-child { margin-bottom: 0; }
 .answer-key { font-weight: 700; }
 .feedback .source-note { font-size: .875rem; color: var(--muted); }
+.tutor-feedback { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: #f4f6fa; line-height: 1.55; }
+.tutor-feedback h2 { margin: 0 0 5px; font-size: 1.04rem; }
+.tutor-feedback p { margin: 6px 0 0; }
+.tutor-feedback ol { margin: 8px 0 0; padding-inline-start: 23px; }
+.tutor-feedback a { color: var(--focus); overflow-wrap: anywhere; }
 #question-discussion { margin-top: 14px; }
 .discussion { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .discussion summary { padding: 12px 15px; font-size: .95rem; font-weight: 700; cursor: pointer; }

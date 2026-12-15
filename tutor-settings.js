@@ -1,0 +1,1 @@
+window.AIP_TUTOR_SETTINGS = {"api":"https://82uuiri3yh.execute-api.us-east-1.amazonaws.com","login":"https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com","clientId":"1epnc9gpcchl39tr48jps0fn7m","callback":"https://aliannas2.github.io/aip-c01-course-preview/","modules":["m3-agents-agentcore-mcp"]};

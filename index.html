@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="./course.css">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
   <script defer src="./discussion.js"></script>
+  <script defer src="./tutor-settings.js"></script>
+  <script defer src="./tutor.js"></script>
   <script defer src="./share-loader.js"></script>
 </head>
 <body>
@@ -53,6 +55,10 @@
           <h1 id="module-title" tabindex="-1"></h1>
           <p id="module-summary" class="module-summary"></p>
           <p id="module-status" class="module-status"></p>
+          <div id="tutor-account" class="tutor-account" hidden>
+            <button id="tutor-sign-in" class="button button-secondary" type="button">Sign in to AI tutor</button>
+            <span id="tutor-auth-status" role="status"></span>
+          </div>
         </div>
         <div class="module-actions">
           <button id="show-discussions" class="button button-secondary" type="button" hidden>Question discussions</button>

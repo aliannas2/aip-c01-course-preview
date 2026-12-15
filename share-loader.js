@@ -31,7 +31,10 @@
 
     const questionsById = new Map(data.questions.map(question => [question.id, question]));
     window.AIP_QUESTIONS = module.questions.map(id => questionsById.get(id));
-    window.AIP_QUIZ_CONFIG = {defaultSet: "full", fullLabel: module.name, storageKey: `${prefix}-${module.id}`};
+    window.AIP_QUIZ_CONFIG = {
+      defaultSet: "full", fullLabel: module.name, storageKey: `${prefix}-${module.id}`,
+      tutorEnabled: window.AIP_TUTOR?.enabled(module.id)
+    };
     const mode = document.getElementById("mode");
     mode.replaceChildren(new Option(`${module.questions.length} module questions`, "full"));
     document.getElementById("start-title").textContent = `Module quiz · ${module.name}`;

@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="./styles.css">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'">
   <script defer src="./discussion.js"></script>
+  <script defer src="./tutor-settings.js"></script>
+  <script defer src="./tutor.js"></script>
   <script defer src="./share-loader.js"></script>
 </head>
 <body>
@@ -74,6 +76,7 @@
                 <p id="explanation"></p>
                 <p class="source-note">Answer key from the supplied ExamTopics question bank.</p>
               </section>
+              <section id="tutor-feedback" class="tutor-feedback" aria-live="polite" hidden></section>
               <div id="question-discussion" hidden></div>
               <div class="question-actions">
                 <button id="back" class="button button-secondary" type="button">Previous</button>

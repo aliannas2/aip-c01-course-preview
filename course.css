@@ -26,6 +26,7 @@
 .module-status:empty { display: none; }
 #module-quiz { text-decoration: none; white-space: nowrap; }
 .module-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tutor-account { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; color: var(--muted); font-size: .875rem; }
 
 .lesson-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .55fr); align-items: start; gap: 16px; }
 .lesson-detail, .playlist, .skills { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px #1420320a; }

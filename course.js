@@ -210,6 +210,7 @@
     }));
     renderNotes(selectedModule.notes);
     renderDiscussions();
+    window.AIP_TUTOR?.showAccount(selectedModule.id);
     let quizState;
     try { quizState = JSON.parse(localStorage.getItem(`${previewPrefix}-${selectedModule.id}`)); }
     catch { /* An unavailable or invalid attempt does not block the course. */ }
