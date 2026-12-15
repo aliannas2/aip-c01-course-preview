@@ -23,10 +23,12 @@
   const form = byId("answer-form");
   const choices = byId("choices");
   const feedback = byId("feedback");
+  const discussion = byId("question-discussion");
   const next = byId("next");
   const navigator = byId("question-nav");
   const clock = byId("clock");
   const countdown = byId("countdown");
+  let discussionQuestion;
 
   function shuffled(ids) {
     for (let i = ids.length - 1; i > 0; i -= 1) {
@@ -274,6 +276,14 @@
     byId("feedback-title").textContent = reviewed ? (submitted ? (correct ? "Correct" : "Incorrect") : "Unanswered") : "";
     byId("answer-key").textContent = reviewed ? `Answer key · ${question.answer.join(", ")}` : "";
     byId("explanation").textContent = reviewed ? question.explanation : "";
+    if (discussion && window.AIP_DISCUSSIONS) {
+      const current = reviewed && question.discussion ? question : null;
+      if (current !== discussionQuestion) {
+        discussion.replaceChildren(...(current ? [window.AIP_DISCUSSIONS.create(current)] : []));
+        discussion.hidden = !current;
+        discussionQuestion = current;
+      }
+    }
     byId("back").disabled = session.index === 0;
     next.textContent = reviewed ? (session.index === session.ids.length - 1 ? "View results" : "Continue") : "Next";
 

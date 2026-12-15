@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  const { modules } = window.AIP_COURSE;
+  const { modules, questions } = window.AIP_COURSE;
+  const questionBank = new Map(questions.map(question => [question.id, question]));
   const byId = id => document.getElementById(id);
   const progressKey = "aip-c01-course-preview-v1-lessons";
   const previewPrefix = "aip-c01-course-preview-v1";
@@ -11,6 +12,8 @@
   const lessonList = byId("lesson-list");
   const moduleSelect = byId("module-select");
   const player = byId("lesson-player");
+  const discussionButton = byId("show-discussions");
+  const discussionSection = byId("module-discussions");
   let progress = loadProgress();
   let selectedModule = modules.find(module => module.id === new URLSearchParams(location.search).get("module"))
     ?? modules.find(module => module.id === progress.module)
@@ -181,6 +184,15 @@
     }));
   }
 
+  function renderDiscussions() {
+    if (!discussionSection || !window.AIP_DISCUSSIONS) return;
+    const threads = selectedModule.questions
+      .map(id => questionBank.get(id))
+      .filter(question => question.discussion);
+    discussionButton.hidden = discussionSection.hidden = !threads.length;
+    byId("module-threads").replaceChildren(...threads.map(question => window.AIP_DISCUSSIONS.create(question, true)));
+  }
+
   function renderModule() {
     const minutes = selectedModule.videos.reduce((sum, video) => sum + video.minutes, 0);
     const index = modules.indexOf(selectedModule);
@@ -197,6 +209,7 @@
       return item;
     }));
     renderNotes(selectedModule.notes);
+    renderDiscussions();
     let quizState;
     try { quizState = JSON.parse(localStorage.getItem(`${previewPrefix}-${selectedModule.id}`)); }
     catch { /* An unavailable or invalid attempt does not block the course. */ }
@@ -237,6 +250,7 @@
   }
 
   moduleSelect.addEventListener("change", () => selectModule(modules.find(module => module.id === moduleSelect.value)));
+  discussionButton?.addEventListener("click", () => byId("discussions-title").focus());
   byId("complete-lesson").addEventListener("click", () => {
     if (progress.completed.has(selectedLesson.id)) progress.completed.delete(selectedLesson.id);
     else progress.completed.add(selectedLesson.id);

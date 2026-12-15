@@ -11,6 +11,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
+  <script defer src="./discussion.js"></script>
   <script defer src="./share-loader.js"></script>
 </head>
 <body>
@@ -53,7 +54,10 @@
           <p id="module-summary" class="module-summary"></p>
           <p id="module-status" class="module-status"></p>
         </div>
-        <a id="module-quiz" class="button button-primary">Take module quiz</a>
+        <div class="module-actions">
+          <button id="show-discussions" class="button button-secondary" type="button" hidden>Question discussions</button>
+          <a id="module-quiz" class="button button-primary">Take module quiz</a>
+        </div>
       </section>
 
       <div class="lesson-workspace">
@@ -84,6 +88,10 @@
         <h2 id="skills-title">What to practice</h2>
         <ul id="module-skills"></ul>
         <div id="module-notes" class="study-notes" hidden></div>
+      </section>
+      <section id="module-discussions" class="module-discussions" aria-labelledby="discussions-title" hidden>
+        <h2 id="discussions-title" tabindex="-1">Question discussions</h2>
+        <div id="module-threads"></div>
       </section>
     </main>
   </div>

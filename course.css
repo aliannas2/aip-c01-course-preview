@@ -25,6 +25,7 @@
 .module-summary, .module-status { color: var(--muted); margin: 10px 0 0; font-size: .95rem; }
 .module-status:empty { display: none; }
 #module-quiz { text-decoration: none; white-space: nowrap; }
+.module-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .lesson-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .55fr); align-items: start; gap: 16px; }
 .lesson-detail, .playlist, .skills { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px #1420320a; }
@@ -54,6 +55,9 @@
 .study-notes { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--border); display: grid; gap: 15px; }
 .study-note-group h3 { margin: 0; font-size: .95rem; color: var(--accent-ink); }
 .study-note-group li strong { color: var(--ink); font-weight: 650; }
+.module-discussions { margin-top: 18px; padding: 17px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.module-discussions h2 { margin: 0 0 10px; font-size: 1rem; scroll-margin: 18px; }
+#module-threads { display: grid; gap: 7px; }
 
 @media (max-width: 1130px) {
   .course-layout { grid-template-columns: 248px minmax(0, 1fr); }
