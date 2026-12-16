@@ -119,6 +119,12 @@ legend { margin: 0 0 12px; padding: 0; font-size: .9rem; font-weight: 750; color
 .tutor-feedback p { margin: 6px 0 0; }
 .tutor-feedback ol { margin: 8px 0 0; padding-inline-start: 23px; }
 .tutor-feedback a { color: var(--focus); overflow-wrap: anywhere; }
+.study-meta { display: block; margin: 4px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.study-meta:empty { display: none; }
+#study-sync-status:not(:empty) { margin-top: 10px; }
+.study-video-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 9px; }
+.study-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin-top: 12px; }
+#results-study-link { text-decoration: none; }
 #question-discussion { margin-top: 14px; }
 .discussion { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .discussion summary { padding: 12px 15px; font-size: .95rem; font-weight: 700; cursor: pointer; }

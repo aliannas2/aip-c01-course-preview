@@ -6,14 +6,15 @@
   <meta name="description" content="Practice for the AIP-C01 exam with 136 questions and answer explanations.">
   <meta name="theme-color" content="#142032">
   <title>AIP-C01 Practice Exam</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=f7ebe2163554">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
   <script defer src="./discussion.js"></script>
-  <script defer src="./tutor-settings.js?v=c201083af09e"></script>
-  <script defer src="./tutor.js"></script>
-  <script defer src="./share-loader.js"></script>
+  <script defer src="./tutor-settings.js?v=f7ebe2163554"></script>
+  <script defer src="./tutor.js?v=f7ebe2163554"></script>
+  <script defer src="./study.js?v=f7ebe2163554"></script>
+  <script defer src="./share-loader.js?v=f7ebe2163554"></script>
 </head>
 <body>
   <header class="site-header">
@@ -48,6 +49,7 @@
               </select>
             </div>
             <p id="session-limit" class="session-limit" aria-live="polite"></p>
+            <p id="study-start-note" class="timer-note" hidden></p>
             <p class="timer-note">The clock starts when you start the session and keeps running during feedback and reloads.</p>
             <div class="results-actions">
               <button id="start-button" class="button button-primary" type="submit">Start session</button>
@@ -76,7 +78,9 @@
                 <p id="explanation"></p>
                 <p class="source-note">Answer key from the supplied ExamTopics question bank.</p>
               </section>
+              <p id="study-sync-status" class="study-meta" role="status"></p>
               <section id="tutor-feedback" class="tutor-feedback" aria-live="polite" hidden></section>
+              <section id="study-video" class="tutor-feedback" hidden></section>
               <div id="question-discussion" hidden></div>
               <div class="question-actions">
                 <button id="back" class="button button-secondary" type="button">Previous</button>
@@ -93,6 +97,7 @@
           <p id="score-detail"></p>
           <div class="results-actions">
             <button id="retry" class="button button-primary" type="button">Retry missed questions</button>
+            <a id="results-study-link" class="button button-secondary" hidden>Study progress</a>
             <button id="review" class="button button-secondary" type="button">Review answers</button>
           </div>
         </section>

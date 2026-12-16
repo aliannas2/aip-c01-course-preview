@@ -5,6 +5,7 @@
   if (!settings) return;
 
   const scope = "aip-c01-tutor/read";
+  const studyScope = "aip-c01-tutor/progress";
   const sessionKey = "aip-c01-tutor-session";
   const oauthKey = "aip-c01-tutor-oauth";
   const messageKey = "aip-c01-tutor-message";
@@ -29,6 +30,27 @@
     return session?.expires > Date.now() ? session.token : null;
   }
 
+  function studyIdentity() {
+    const access = token();
+    if (!access) return null;
+    try {
+      const payload = access.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const claims = JSON.parse(atob(payload));
+      if (!claims.scope?.split(" ").includes(studyScope)) return null;
+      return {subject: claims.sub, access};
+    } catch {
+      return null;
+    }
+  }
+
+  function studyRequest(identity, method = "GET", body, cursor) {
+    const url = new URL("/study", settings.api);
+    if (cursor) url.searchParams.set("before", cursor);
+    const headers = {Authorization: `Bearer ${identity.access}`};
+    if (body) headers["Content-Type"] = "application/json";
+    return fetch(url, {method, headers, body, signal: AbortSignal.timeout(7000)});
+  }
+
   function base64url(bytes) {
     return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
@@ -49,7 +71,7 @@
     const challenge = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
     save(oauthKey, {verifier, state, returnTo: safeReturn(location.href), expires: Date.now() + 10 * 60_000});
     const url = new URL("/oauth2/authorize", settings.login);
-    url.search = new URLSearchParams({client_id: settings.clientId, redirect_uri: settings.callback, scope,
+    url.search = new URLSearchParams({client_id: settings.clientId, redirect_uri: settings.callback, scope: `${scope} ${studyScope}`,
       response_type: "code", code_challenge_method: "S256", code_challenge: base64url(new Uint8Array(challenge)), state});
     location.assign(url);
   }
@@ -88,7 +110,7 @@
   }
 
   function enabled(module) {
-    return settings.modules.includes(module);
+    return module ? settings.modules.includes(module) : settings.modules.length > 0;
   }
 
   function showAccount(module) {
@@ -160,6 +182,30 @@
     panel.replaceChildren(body);
   }
 
+  async function explanation(questionId, version, access, signal) {
+    const key = `${questionId}/${version}`;
+    const stored = cache.get(key);
+    if (stored) return stored;
+    const response = await fetch(`${settings.api}/explanations/${key}`, {
+      headers: {Authorization: `Bearer ${access}`}, signal
+    });
+    if (response.status === 401 || response.status === 403) {
+      save(sessionKey, null);
+      throw new Error("Sign in again from the course page to see AI feedback.");
+    }
+    if (!response.ok) throw new Error("AI feedback is unavailable.");
+    const data = await response.json();
+    cache.set(key, data);
+    return data;
+  }
+
+  async function explainAttempt(panel, attempt) {
+    const access = token();
+    if (!access) throw new Error("Sign in again to review this answer.");
+    const data = await explanation(attempt.question, attempt.version, access, AbortSignal.timeout(5000));
+    renderExplanation(panel, data, {answer: attempt.answer}, attempt.selected);
+  }
+
   async function showFeedback(question, selection) {
     const panel = byId("tutor-feedback");
     if (!panel) return;
@@ -182,21 +228,9 @@
     const controller = new AbortController();
     pending = controller;
     try {
-      let data = cache.get(requestKey);
-      if (!data) {
-        const response = await fetch(`${settings.api}/explanations/${requestKey}`, {
-          headers: {Authorization: `Bearer ${access}`}, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)])
-        });
-        if (response.status === 401 || response.status === 403) {
-          save(sessionKey, null);
-          throw new Error("Sign in again from the course page to see AI feedback.");
-        }
-        if (!response.ok) throw new Error("AI feedback is unavailable for this question. Your regular feedback is above.");
-        data = await response.json();
-      }
+      const data = await explanation(question.id, version, access, AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]));
       if (controller.signal.aborted) return;
       renderExplanation(panel, data, question, selection);
-      cache.set(requestKey, data);
     } catch (error) {
       if (!controller.signal.aborted) {
         status.textContent = error.message.startsWith("Sign in again") ? error.message
@@ -215,5 +249,5 @@
       location.replace(safeReturn(logout.returnTo));
     }
   }
-  window.AIP_TUTOR = {enabled, showAccount, showFeedback};
+  window.AIP_TUTOR = {enabled, showAccount, showFeedback, studyIdentity, studyRequest, explainAttempt, signIn};
 })();

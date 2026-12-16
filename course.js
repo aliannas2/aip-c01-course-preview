@@ -264,6 +264,7 @@
   });
 
   byId("exam-link").href = pathTo("./exam.html");
+  window.AIP_STUDY?.initProgress(window.AIP_COURSE);
   byId("exam-link").hidden = false;
   renderModule();
   byId("course-app").hidden = false;

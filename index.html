@@ -6,15 +6,16 @@
   <meta name="description" content="AIP-C01 hands-on lessons and timed module quizzes.">
   <meta name="theme-color" content="#142032">
   <title>AIP-C01 Course Prep</title>
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./course.css">
+  <link rel="stylesheet" href="./styles.css?v=f7ebe2163554">
+  <link rel="stylesheet" href="./course.css?v=f7ebe2163554">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
   <script defer src="./discussion.js"></script>
-  <script defer src="./tutor-settings.js?v=c201083af09e"></script>
-  <script defer src="./tutor.js"></script>
-  <script defer src="./share-loader.js"></script>
+  <script defer src="./tutor-settings.js?v=f7ebe2163554"></script>
+  <script defer src="./tutor.js?v=f7ebe2163554"></script>
+  <script defer src="./study.js?v=f7ebe2163554"></script>
+  <script defer src="./share-loader.js?v=f7ebe2163554"></script>
 </head>
 <body>
   <header class="site-header">
@@ -61,6 +62,7 @@
           </div>
         </div>
         <div class="module-actions">
+          <button id="open-study" class="button button-secondary" type="button" hidden>Study progress</button>
           <button id="show-discussions" class="button button-secondary" type="button" hidden>Question discussions</button>
           <a id="module-quiz" class="button button-primary">Take module quiz</a>
         </div>
@@ -94,6 +96,19 @@
         <h2 id="skills-title">What to practice</h2>
         <ul id="module-skills"></ul>
         <div id="module-notes" class="study-notes" hidden></div>
+      </section>
+      <section id="study-progress" class="study-progress" aria-labelledby="study-title" hidden>
+        <h2 id="study-title" tabindex="-1">Study progress</h2>
+        <p id="study-status" role="status"></p>
+        <button id="study-sign-in" class="button button-secondary" type="button" hidden>Sign in to track progress</button>
+        <div id="study-report" hidden>
+          <p id="study-overview" class="study-overview"></p>
+          <h3>Areas to revisit</h3>
+          <ul id="study-weak-areas" class="study-list"></ul>
+          <h3>Answer history</h3>
+          <ul id="study-attempts" class="study-list"></ul>
+          <button id="study-older" class="button button-secondary" type="button" hidden>Load older answers</button>
+        </div>
       </section>
       <section id="module-discussions" class="module-discussions" aria-labelledby="discussions-title" hidden>
         <h2 id="discussions-title" tabindex="-1">Question discussions</h2>

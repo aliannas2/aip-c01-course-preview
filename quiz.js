@@ -127,11 +127,17 @@
     return session.ids.filter((id, i) => !matchesKey(bank.get(id), session.answers[i]));
   }
 
+  function submitAnswer(question) {
+    session.answers.push(session.draft);
+    if (config.tutorEnabled) window.AIP_STUDY?.record(question, session.draft);
+    session.draft = [];
+  }
+
   function expireIfNeeded() {
     if (session.deadline === null || session.finished || Date.now() < session.deadline) return false;
     const unanswered = bank.get(session.ids[session.answers.length]);
     if (unanswered && validSelection(unanswered, session.draft, true)) {
-      session.answers.push(session.draft);
+      submitAnswer(unanswered);
     }
     session.draft = [];
     session.finished = "expired";
@@ -277,6 +283,7 @@
     byId("answer-key").textContent = reviewed ? `Answer key · ${question.answer.join(", ")}` : "";
     byId("explanation").textContent = reviewed ? question.explanation : "";
     if (config.tutorEnabled) window.AIP_TUTOR.showFeedback(question, submitted);
+    if (config.tutorEnabled) window.AIP_STUDY?.showReviewVideo(question, submitted, correct);
     if (discussion && window.AIP_DISCUSSIONS) {
       const current = reviewed && question.discussion ? question : null;
       if (current !== discussionQuestion) {
@@ -365,8 +372,7 @@
         goTo(session.index + 1);
       }
     } else if (validSelection(question, session.draft, true)) {
-      session.answers.push(session.draft);
-      session.draft = [];
+      submitAnswer(question);
       if (session.answers.length === session.ids.length) session.finished = "complete";
       render("feedback-title");
     }

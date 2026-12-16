@@ -27,6 +27,18 @@
 #module-quiz { text-decoration: none; white-space: nowrap; }
 .module-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .tutor-account { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; color: var(--muted); font-size: .875rem; }
+.study-progress { margin-top: 18px; padding: 17px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.study-progress h2 { margin: 0; font-size: 1.1rem; }
+.study-progress h3 { margin: 18px 0 6px; font-size: .97rem; }
+#study-status { color: var(--muted); margin: 8px 0; font-size: .9rem; }
+#study-status:empty { display: none; }
+.study-overview { margin: 10px 0 0; font-weight: 650; }
+.study-list { margin: 0; padding: 0; list-style: none; }
+.study-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; border-top: 1px solid var(--border); padding: 9px 0; font-size: .9rem; }
+.study-list li a { color: var(--focus); }
+#study-older { margin-top: 8px; }
+.study-attempt-review { width: 100%; }
+.study-attempt-review summary { cursor: pointer; color: var(--focus); }
 
 .lesson-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .55fr); align-items: start; gap: 16px; }
 .lesson-detail, .playlist, .skills { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px #1420320a; }
