@@ -6,16 +6,19 @@
   <meta name="description" content="AIP-C01 hands-on lessons and timed module quizzes.">
   <meta name="theme-color" content="#142032">
   <title>AIP-C01 Course Prep</title>
-  <link rel="stylesheet" href="./styles.css?v=f7ebe2163554">
-  <link rel="stylesheet" href="./course.css?v=f7ebe2163554">
+  <link rel="stylesheet" href="./styles.css?v=373dff535a35">
+  <link rel="stylesheet" href="./course.css?v=373dff535a35">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src https://i.ytimg.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src 'self' https://i.ytimg.com">
+  <link rel="stylesheet" href="./theme.css?v=373dff535a35">
+  <script src="./theme.js?v=373dff535a35"></script>
+  <script defer src="./revision.js?v=373dff535a35"></script>
   <script defer src="./discussion.js"></script>
-  <script defer src="./tutor-settings.js?v=f7ebe2163554"></script>
-  <script defer src="./tutor.js?v=f7ebe2163554"></script>
-  <script defer src="./study.js?v=f7ebe2163554"></script>
-  <script defer src="./share-loader.js?v=f7ebe2163554"></script>
+  <script defer src="./tutor-settings.js?v=373dff535a35"></script>
+  <script defer src="./tutor.js?v=373dff535a35"></script>
+  <script defer src="./study.js?v=373dff535a35"></script>
+  <script defer src="./share-loader.js?v=373dff535a35"></script>
 </head>
 <body>
   <header class="site-header">
@@ -68,35 +71,42 @@
         </div>
       </section>
 
-      <div class="lesson-workspace">
-        <section class="lesson-detail" aria-labelledby="lesson-title">
-          <div id="lesson-player" class="lesson-player"></div>
-          <div class="lesson-info">
-            <h2 id="lesson-title" tabindex="-1"></h2>
-            <p id="lesson-channel" class="lesson-channel"></p>
-            <p id="lesson-description" class="lesson-description" hidden></p>
-            <div class="lesson-actions">
-              <button id="complete-lesson" class="button button-secondary" type="button" aria-pressed="false">Mark complete</button>
-              <a id="open-youtube" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-              <button id="next-lesson" class="button button-secondary" type="button">Next lesson</button>
+      <nav class="course-views" aria-label="Module content">
+        <button type="button" id="view-lessons" aria-pressed="true" aria-controls="module-lessons">Lessons</button>
+        <button type="button" id="view-revision" aria-pressed="false" aria-controls="revision">Revision notes</button>
+      </nav>
+      <section id="revision" hidden aria-labelledby="revision-title"></section>
+      <div id="module-lessons">
+        <div class="lesson-workspace">
+          <section class="lesson-detail" aria-labelledby="lesson-title">
+            <div id="lesson-player" class="lesson-player"></div>
+            <div class="lesson-info">
+              <h2 id="lesson-title" tabindex="-1"></h2>
+              <p id="lesson-channel" class="lesson-channel"></p>
+              <p id="lesson-description" class="lesson-description" hidden></p>
+              <div class="lesson-actions">
+                <button id="complete-lesson" class="button button-secondary" type="button" aria-pressed="false">Mark complete</button>
+                <a id="open-youtube" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                <button id="next-lesson" class="button button-secondary" type="button">Next lesson</button>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="playlist" aria-labelledby="playlist-title">
-          <div class="playlist-heading">
-            <h2 id="playlist-title">Lessons</h2>
-            <p id="lesson-progress" aria-live="polite"></p>
-          </div>
-          <ol id="lesson-list"></ol>
+          <section class="playlist" aria-labelledby="playlist-title">
+            <div class="playlist-heading">
+              <h2 id="playlist-title">Lessons</h2>
+              <p id="lesson-progress" aria-live="polite"></p>
+            </div>
+            <ol id="lesson-list"></ol>
+          </section>
+        </div>
+
+        <section class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">What to practice</h2>
+          <ul id="module-skills"></ul>
+          <div id="module-notes" class="study-notes" hidden></div>
         </section>
       </div>
-
-      <section class="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">What to practice</h2>
-        <ul id="module-skills"></ul>
-        <div id="module-notes" class="study-notes" hidden></div>
-      </section>
       <section id="study-progress" class="study-progress" aria-labelledby="study-title" hidden>
         <h2 id="study-title" tabindex="-1">Study progress</h2>
         <p id="study-status" role="status"></p>

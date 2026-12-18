@@ -14,6 +14,7 @@
   const player = byId("lesson-player");
   const discussionButton = byId("show-discussions");
   const discussionSection = byId("module-discussions");
+  let revising = new URLSearchParams(location.search).get("view") === "revision";
   let progress = loadProgress();
   let selectedModule = modules.find(module => module.id === new URLSearchParams(location.search).get("module"))
     ?? modules.find(module => module.id === progress.module)
@@ -193,6 +194,25 @@
     byId("module-threads").replaceChildren(...threads.map(question => window.AIP_DISCUSSIONS.create(question, true)));
   }
 
+  function setView(notes) {
+    revising = notes;
+    byId("module-lessons").hidden = notes;
+    byId("revision").hidden = !notes;
+    byId("view-lessons").setAttribute("aria-pressed", String(!notes));
+    byId("view-revision").setAttribute("aria-pressed", String(notes));
+    if (notes && player.querySelector("iframe")) showPlayer(selectedLesson);
+    const url = new URL(location.href);
+    if (notes) url.searchParams.set("view", "revision");
+    else {
+      url.searchParams.delete("view");
+      url.searchParams.delete("topic");
+    }
+    history.replaceState(null, "", url);
+  }
+
+  byId("view-lessons").addEventListener("click", () => setView(false));
+  byId("view-revision").addEventListener("click", () => setView(true));
+
   function renderModule() {
     const minutes = selectedModule.videos.reduce((sum, video) => sum + video.minutes, 0);
     const index = modules.indexOf(selectedModule);
@@ -209,6 +229,8 @@
       return item;
     }));
     renderNotes(selectedModule.notes);
+    window.renderRevision(byId("revision"), selectedModule, byId("module-quiz").href);
+    setView(revising);
     renderDiscussions();
     window.AIP_TUTOR?.showAccount(selectedModule.id);
     let quizState;
@@ -268,4 +290,6 @@
   byId("exam-link").hidden = false;
   renderModule();
   byId("course-app").hidden = false;
+  const target = new URLSearchParams(location.search).get("topic");
+  if (revising && target) byId("rev-" + target)?.focus();
 })();

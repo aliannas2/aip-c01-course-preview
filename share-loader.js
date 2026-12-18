@@ -49,9 +49,13 @@
     document.getElementById("start-title").textContent = topic ? `Focus quiz · ${label}` : `Module quiz · ${label}`;
     document.title = `${label} · AIP-C01 Module Quiz`;
     if (topic) {
-      back.searchParams.set("study", "1");
+      const revising = params.get("from") === "revision";
+      if (revising) {
+        back.searchParams.set("view", "revision");
+        back.searchParams.set("topic", topic.id);
+      } else back.searchParams.set("study", "1");
       backLink.href = back.href;
-      backLink.textContent = "Back to study progress";
+      backLink.textContent = revising ? "Back to revision notes" : "Back to study progress";
     }
     if (window.AIP_QUIZ_CONFIG.tutorEnabled) window.AIP_STUDY?.initQuiz();
     return "./quiz.js";

@@ -1,0 +1,51 @@
+.header-inner { gap: 12px; }
+.brand { margin-right: auto; }
+#theme-switch { background: transparent; color: #ffcd79; border: 1px solid #536479; border-radius: 8px; display: grid; place-content: center; font: 1.4rem system-ui; width: 38px; height: 38px; flex: none; }
+#theme-switch:hover { background: #293b52; }
+@media (max-width: 500px) {
+  .header-inner { gap: 8px; padding-inline: 10px; }
+  .brand { gap: 6px; }
+  .brand-name { display: none; }
+  .guide-link { white-space: normal; text-align: end; }
+  .course-nav { padding-inline: 7px; }
+}
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --ink: #edf3fb;
+  --muted: #adbed2;
+  --navy: #101b2c;
+  --surface: #142134;
+  --border: #34465f;
+  --accent-ink: #ffc46f;
+  --focus: #86caff;
+  --green: #7fe2b1;
+  --red: #ffadb7;
+  --base: #0b1422;
+  --raised: #1b2d44;
+  --active: #382c20;
+  --success: #12352e;
+  --danger: #422331;
+  background: var(--base);
+  color: var(--ink);
+}
+:root:not([data-theme="light"]) {
+  & :is(.course-sidebar,.rail,.lesson-detail,.playlist,.skills,.choice,.question-nav button) { background: var(--surface); }
+  & :is(.module-number,#lesson-list li + li) { border-color: var(--border); }
+  & :is(.module-button:hover,.lesson-button:hover,.discussion summary:hover,.discussion-badge,.question-nav .reviewed,.button-secondary) { background: var(--raised); }
+  & .button-secondary:hover:not(:disabled), & .choice:hover:not(.locked) { background: #263e5b; }
+  & :is(.module-button,.lesson-button)[aria-current="true"],
+  & .question-nav [aria-current="step"], & .choice.selected,
+  & .clock, & .discussion-selection { color: var(--accent-ink); background: var(--active); }
+  & .module-button[aria-current="true"] .module-number { border-color: #c3904b; }
+  & .question-nav button:disabled { color: #9bafc9; background: var(--base); }
+  & :is(.exam-topline,.question-context pre,.discussion-votes,.tutor-feedback,.feedback) { background: var(--base); }
+  & .question-context { color: #d7e4f4; }
+  & .choice input { accent-color: var(--accent); }
+  & .lesson-actions a { color: var(--focus); }
+  & .choice.correct, & .feedback.good, & #complete-lesson[aria-pressed="true"] { background: var(--success); border-color: #378567; color: var(--ink); }
+  & .choice.incorrect, & .clock.urgent, & .feedback.bad { background: var(--danger); border-color: #bc6477; color: var(--ink); }
+  & progress { background: var(--border); }
+  & progress::-webkit-progress-bar { background: var(--border); }
+  & progress::-webkit-progress-value { background: var(--accent); }
+  & progress::-moz-progress-bar { background: var(--accent); }
+}

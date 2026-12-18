@@ -181,7 +181,14 @@
         const row = element("li");
         const details = element("div");
         details.append(element("strong", topic.name), element("span", `${misses} missed of ${count} ${count === 1 ? "attempt" : "attempts"} · ${topic.module.name}`, "study-meta"));
-        row.append(details, practiceLink(topic, "Practice this topic"));
+        const notes = element("a", "Revision notes");
+        const url = new URL("./", location.href);
+        url.searchParams.set("module", topic.module.id);
+        url.searchParams.set("view", "revision");
+        url.searchParams.set("topic", topic.id);
+        url.hash = location.hash;
+        notes.href = url;
+        row.append(details, notes, practiceLink(topic, "Practice this topic"));
         return row;
       }));
       if (!ranked.length) list.append(element("li", rights ? "No missed topics in your recorded attempts." : "Missed topics will appear here."));
