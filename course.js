@@ -191,7 +191,17 @@
       .map(id => questionBank.get(id))
       .filter(question => question.discussion);
     discussionButton.hidden = discussionSection.hidden = !threads.length;
-    byId("module-threads").replaceChildren(...threads.map(question => window.AIP_DISCUSSIONS.create(question, true)));
+    const filter = byId("review-filter");
+    const reviews = threads.filter(q => q.review || q.preferred);
+    filter.hidden = !reviews.length || !window.AIP_TUTOR?.studyIdentity();
+    if (filter.hidden) filter.setAttribute("aria-pressed", "false");
+    const filtered = filter.getAttribute("aria-pressed") === "true";
+    filter.textContent = filtered ? "Show all discussions" : `Tutor reviews (${reviews.length})`;
+    byId("module-threads").replaceChildren(...(filtered ? reviews : threads).map(question => {
+      const thread = window.AIP_DISCUSSIONS.create(question, true);
+      window.AIP_TUTOR?.addReview(thread, question);
+      return thread;
+    }));
   }
 
   function setView(notes) {
@@ -273,6 +283,11 @@
   }
 
   moduleSelect.addEventListener("change", () => selectModule(modules.find(module => module.id === moduleSelect.value)));
+  byId("review-filter").addEventListener("click", event => {
+    const button = event.currentTarget;
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    renderDiscussions();
+  });
   discussionButton?.addEventListener("click", () => byId("discussions-title").focus());
   byId("complete-lesson").addEventListener("click", () => {
     if (progress.completed.has(selectedLesson.id)) progress.completed.delete(selectedLesson.id);

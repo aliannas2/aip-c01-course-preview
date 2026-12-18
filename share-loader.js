@@ -83,6 +83,7 @@
       app.src = asset("./quiz.js");
     } else {
       app.src = asset(selectCoursePage(data));
+      if (window.AIP_TUTOR) await window.AIP_TUTOR.loadReviews(data.questions);
     }
     app.addEventListener("load", () => { panel.hidden = true; }, {once: true});
     app.addEventListener("error", () => {

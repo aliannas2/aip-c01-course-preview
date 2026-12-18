@@ -120,7 +120,7 @@
   }
 
   function matchesKey(question, selection = []) {
-    if (question.preferred && selection.length === 1 && selection[0] === question.preferred) return true;
+    if (question.preferred && [...selection].sort().join("") === question.preferred) return true;
     return question.answer.length === selection.length && question.answer.every(letter => selection.includes(letter));
   }
 
@@ -219,7 +219,7 @@
       copy.append(letter, " " + option.text);
       if (reviewed) {
         label.classList.add("locked");
-        const recommended = question.preferred === option.letter;
+        const recommended = question.preferred?.includes(option.letter);
         const correct = recommended || question.answer.includes(option.letter);
         const selected = selection.includes(option.letter);
         if (correct || selected) {
@@ -227,7 +227,10 @@
           const badge = document.createElement("span");
           badge.className = "choice-state";
           if (question.preferred && correct) {
-            const reason = recommended ? "Recommended" : "Also accepted · ExamTopics key";
+            const reason = question.answer.length > 1
+              ? (recommended && question.answer.includes(option.letter) ? "In both sets"
+                : recommended ? "Recommended set" : "ExamTopics set")
+              : recommended ? "Recommended" : "Also accepted · ExamTopics key";
             badge.textContent = selected ? reason + " · Your selection" : reason;
           } else {
             badge.textContent = correct ? (selected ? "Correct · Your selection" : "Correct answer") : "Your selection";
@@ -285,14 +288,20 @@
     feedback.classList.toggle("good", correct);
     feedback.classList.toggle("bad", Boolean(submitted && !correct));
     byId("feedback-title").textContent = reviewed ? (submitted ? (correct ? "Correct" : "Incorrect") : "Unanswered") : "";
+    const original = question.answer.join("");
+    const uncertain = question.review?.status === "uncertain";
+    if (reviewed && submitted && uncertain) {
+      byId("feedback-title").textContent = correct ? "Matches the supplied key" : "Differs from the supplied key";
+    }
     const keyText = question.preferred
-      ? `Disputed key · Recommended ${question.preferred} · Also accepted ${question.answer[0]}`
-      : `Answer key · ${question.answer.join(", ")}`;
+      ? `Disputed key · Recommended ${question.preferred} · Also accepted ${original}`
+      : uncertain ? `Inconclusive review · Scored using ${original}` : `Answer key · ${question.answer.join(", ")}`;
     byId("answer-key").textContent = reviewed ? keyText : "";
     feedback.querySelector(".source-note").textContent = question.preferred
-      ? "ExamTopics lists " + question.answer[0] + ". The course accepts either answer individually after reviewing the AWS documentation."
+      ? "ExamTopics lists " + original + ". The course accepts either complete answer. Choose one set."
+      : uncertain ? "The supplied key determines the practice score. The evidence did not settle this question."
       : "Answer key from the supplied ExamTopics question bank.";
-    byId("explanation").textContent = reviewed ? question.explanation : "";
+    byId("explanation").textContent = reviewed && !question.review ? question.explanation : "";
     if (config.tutorEnabled) window.AIP_TUTOR.showFeedback(question, submitted);
     if (config.tutorEnabled) window.AIP_STUDY?.showReviewVideo(question, submitted, correct);
     if (discussion && window.AIP_DISCUSSIONS) {

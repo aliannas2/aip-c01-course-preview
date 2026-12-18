@@ -97,6 +97,97 @@
     figure.append(el("p", "Worked example · Three passages are relevant (✓). Move the slider to include more results in rank order.", "rev-hint"), label, ranks, output, summary);
   }
 
+  function box(label, sub, className) {
+    const node = el("div", "", className);
+    node.append(el("strong", label));
+    if (sub) node.append(el("small", sub));
+    return node;
+  }
+
+  const visuals = {
+    flow(figure, spec) {
+      const row = el("ol", "", "rev-chain");
+      for (const step of spec.steps) {
+        const item = el("li");
+        item.append(box(step.label, step.sub, "rev-node"));
+        row.append(item);
+      }
+      figure.append(row);
+      if (spec.loop) figure.append(el("p", "↺ " + spec.loop, "rev-loop"));
+    },
+    decision(figure, spec) {
+      const tree = el("div", "", "rev-tree");
+      tree.append(box(spec.root, "", "rev-node rev-root"));
+      const branches = el("ul");
+      for (const branch of spec.branches) {
+        const item = el("li");
+        item.append(el("span", branch.if, "rev-if"), box(branch.then, branch.q?.map(q => "Q" + q).join(" · "), "rev-node"));
+        branches.append(item);
+      }
+      tree.append(branches);
+      figure.append(tree);
+    },
+    compare(figure, spec) {
+      const wrap = el("div", "", "rev-table");
+      const table = el("table");
+      const head = el("tr");
+      for (const cell of spec.head) head.append(el("th", cell));
+      table.append(el("thead"), el("tbody"));
+      table.tHead.append(head);
+      spec.rows.forEach((cells, i) => {
+        const row = el("tr", "", i === spec.pick ? "rev-pick" : "");
+        cells.forEach((cell, j) => row.append(el(j ? "td" : "th", cell)));
+        table.tBodies[0].append(row);
+      });
+      wrap.append(table);
+      figure.append(wrap);
+    },
+    bars(figure, spec) {
+      const chart = el("div", "", "rev-bars");
+      for (const item of spec.items) {
+        const row = el("div", "", item.flag ? "rev-bar flag" : "rev-bar");
+        const track = el("span", "", "rev-track");
+        const fill = el("span", "", "rev-fill");
+        fill.style.width = `${100 * item.value / spec.max}%`;
+        track.append(fill);
+        if (spec.threshold) {
+          const line = el("span", "", "rev-threshold");
+          line.style.left = `${100 * spec.threshold.value / spec.max}%`;
+          track.append(line);
+        }
+        row.append(el("span", item.label), track, el("strong", item.value + spec.unit));
+        chart.append(row);
+      }
+      if (spec.threshold) chart.append(el("p", "┆ " + spec.threshold.label, "rev-hint"));
+      figure.append(chart);
+    },
+    layers(figure, spec) {
+      const stack = el("ol", "", "rev-layers");
+      for (const layer of spec.items) {
+        const item = el("li");
+        item.append(box(layer.label, layer.sub, "rev-node"));
+        stack.append(item);
+      }
+      figure.append(stack);
+    },
+    sequence(figure, spec) {
+      const grid = el("div", "", "rev-sequence");
+      grid.style.setProperty("--actors", spec.actors.length);
+      for (const actor of spec.actors) grid.append(el("strong", actor, "rev-actor"));
+      spec.messages.forEach((message, i) => {
+        const from = Math.min(message.from, message.to);
+        const to = Math.max(message.from, message.to);
+        const arrow = el("div", "", message.to < message.from ? "rev-msg back" : "rev-msg");
+        arrow.style.gridColumn = `${from + 1} / ${to + 2}`;
+        arrow.style.gridRow = String(i + 2);
+        arrow.style.setProperty("--span", to - from + 1);
+        arrow.append(el("span", `${i + 1}. ${message.label}`));
+        grid.append(arrow);
+      });
+      figure.append(grid);
+    }
+  };
+
   window.renderRevision = (container, module, quizUrl) => {
     const guide = module.revision;
     if (!guide) return;
@@ -123,8 +214,42 @@
         heading.scrollIntoView({block:"start"});
       });
       jumps.append(jump);
+      const notes = guide.sections[topic.id];
+      section.append(heading, el("p", notes.summary, "rev-summary"));
+      for (const spec of notes.visuals) {
+        const art = el("figure", "", "rev-visual");
+        art.append(el("figcaption", spec.title));
+        visuals[spec.type](art, spec);
+        if (spec.caption) art.append(el("p", spec.caption, "rev-takeaway"));
+        section.append(art);
+      }
       const list = el("dl");
-      for (const item of guide.sections[topic.id]) list.append(el("dt", item.term), el("dd", item.text));
+      for (const item of notes.points) {
+        const term = el("dt", item.term);
+        const text = el("dd", item.text);
+        if (item.q?.length) text.append(" ", el("span", item.q.map(q => "Q" + q).join(" · "), "rev-qref"));
+        list.append(term, text);
+      }
+      section.append(list);
+      const exam = el("div", "", "rev-exam");
+      const cues = el("div", "", "rev-cues");
+      cues.append(el("h4", "Exam cue → what to pick"));
+      for (const cue of notes.cues) {
+        const row = el("div", "", "rev-cue");
+        row.append(el("span", cue.cue), el("strong", cue.pick));
+        cues.append(row);
+      }
+      const traps = el("div", "", "rev-traps");
+      traps.append(el("h4", "Distractor traps"));
+      const trapList = el("ul");
+      for (const trap of notes.traps) {
+        const item = el("li");
+        item.append(el("strong", trap.wrong), " " + trap.why);
+        trapList.append(item);
+      }
+      traps.append(trapList);
+      exam.append(cues, traps);
+      section.append(exam);
       const footer = el("div", "", "rev-practice");
       const url = new URL(quizUrl);
       url.searchParams.set("focus", topic.id);
@@ -133,7 +258,7 @@
       link.href = url;
       link.setAttribute("aria-label", "Practice " + topic.name);
       footer.append(el("span", topic.questions.map(q => "Q" + q).join(" · ")), link);
-      section.append(heading, list, footer);
+      section.append(footer);
       container.append(section);
     }
 

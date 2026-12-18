@@ -204,17 +204,21 @@
         const selected = `You picked ${attempt.selected.join(", ")}`;
         const wrong = attempt.selected.filter(letter => !attempt.answer.includes(letter));
         const missed = attempt.answer.filter(letter => !attempt.selected.includes(letter));
-        const outcome = attempt.preferred
+        const auto = attempt.review;
+        const outcome = auto?.status === "alternative"
+          ? `${selected} · Recommended ${auto.recommended} · Also accepted ${attempt.answer.join("")}`
+          : auto?.status === "uncertain" ? `${selected} · Inconclusive review · Scored using ${attempt.answer.join("")}`
+          : attempt.preferred
           ? `${selected} · Recommended ${attempt.preferred} · Also accepted ${attempt.answer[0]}`
           : attempt.correct ? selected : `${selected} · Wrong ${wrong.join(", ")} · Missed ${missed.join(", ")}`;
         const date = new Date(attempt.submittedAt).toLocaleString([], {dateStyle: "medium", timeStyle: "short"});
         details.append(heading, element("span", outcome, "study-meta"), element("span", date, "study-meta"));
         row.append(details);
         if (topic) row.append(practiceLink(topic, topic.name));
-        if ((!attempt.correct || attempt.preferred) && attempt.version) {
+        if ((!attempt.correct || attempt.preferred || auto) && attempt.version) {
           const review = element("details", "", "study-attempt-review");
           const body = element("div", "", "tutor-feedback");
-          review.append(element("summary", attempt.preferred ? "Review the disputed answer" : "Why this was wrong"), body);
+          review.append(element("summary", auto ? "View automatic review" : attempt.preferred ? "Review the disputed answer" : "Why this was wrong"), body);
           let loaded = false;
           let fetching = false;
           review.addEventListener("toggle", async () => {
