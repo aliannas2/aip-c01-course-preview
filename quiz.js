@@ -120,6 +120,7 @@
   }
 
   function matchesKey(question, selection = []) {
+    if (question.preferred && selection.length === 1 && selection[0] === question.preferred) return true;
     return question.answer.length === selection.length && question.answer.every(letter => selection.includes(letter));
   }
 
@@ -218,15 +219,19 @@
       copy.append(letter, " " + option.text);
       if (reviewed) {
         label.classList.add("locked");
-        const correct = question.answer.includes(option.letter);
+        const recommended = question.preferred === option.letter;
+        const correct = recommended || question.answer.includes(option.letter);
         const selected = selection.includes(option.letter);
         if (correct || selected) {
           label.classList.add(correct ? "correct" : "incorrect");
           const badge = document.createElement("span");
           badge.className = "choice-state";
-          badge.textContent = correct
-            ? (selected ? "Correct · Your selection" : "Correct answer")
-            : "Your selection";
+          if (question.preferred && correct) {
+            const reason = recommended ? "Recommended" : "Also accepted · ExamTopics key";
+            badge.textContent = selected ? reason + " · Your selection" : reason;
+          } else {
+            badge.textContent = correct ? (selected ? "Correct · Your selection" : "Correct answer") : "Your selection";
+          }
           copy.append(badge);
         }
       }
@@ -280,7 +285,13 @@
     feedback.classList.toggle("good", correct);
     feedback.classList.toggle("bad", Boolean(submitted && !correct));
     byId("feedback-title").textContent = reviewed ? (submitted ? (correct ? "Correct" : "Incorrect") : "Unanswered") : "";
-    byId("answer-key").textContent = reviewed ? `Answer key · ${question.answer.join(", ")}` : "";
+    const keyText = question.preferred
+      ? `Disputed key · Recommended ${question.preferred} · Also accepted ${question.answer[0]}`
+      : `Answer key · ${question.answer.join(", ")}`;
+    byId("answer-key").textContent = reviewed ? keyText : "";
+    feedback.querySelector(".source-note").textContent = question.preferred
+      ? "ExamTopics lists " + question.answer[0] + ". The course accepts either answer individually after reviewing the AWS documentation."
+      : "Answer key from the supplied ExamTopics question bank.";
     byId("explanation").textContent = reviewed ? question.explanation : "";
     if (config.tutorEnabled) window.AIP_TUTOR.showFeedback(question, submitted);
     if (config.tutorEnabled) window.AIP_STUDY?.showReviewVideo(question, submitted, correct);

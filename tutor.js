@@ -148,7 +148,8 @@
 
   function officialLink(parent, source) {
     const url = new URL(source.url);
-    if (url.origin !== "https://docs.aws.amazon.com") return;
+    if (url.origin !== "https://docs.aws.amazon.com" &&
+        !(url.origin === "https://aws.amazon.com" && url.pathname.startsWith("/blogs/database/"))) return;
     const link = addText(parent, "a", source.title);
     link.href = url;
     link.target = "_blank";
@@ -156,16 +157,22 @@
   }
 
   function renderExplanation(panel, data, question, selection) {
-    const letters = [...selection.filter(letter => !question.answer.includes(letter)), ...question.answer];
+    const preferred = data.preferred;
+    const supported = preferred ? [preferred, ...question.answer] : question.answer;
+    const letters = [...selection.filter(letter => !supported.includes(letter)), ...supported];
     const body = document.createDocumentFragment();
     const references = new Set(letters.flatMap(letter => data.options[letter].sources));
     const matchingSources = data.sources.filter(source => references.has(source.id));
     const referenceNumbers = new Map(matchingSources.map((source, index) => [source.id, index + 1]));
-    addText(body, "h2", "AI study feedback");
+    addText(body, "h2", preferred ? "AI study feedback · Reviewed answer" : "AI study feedback");
     for (const letter of letters) {
       const option = data.options[letter];
       const correct = question.answer.includes(letter);
-      const title = correct ? (selection.includes(letter) ? `Why ${letter} fits` : `Why you needed ${letter}`) : `Why ${letter} falls short`;
+      let title;
+      if (letter === preferred) title = `Why ${letter} is recommended`;
+      else if (preferred && correct) title = `Why ${letter} also gets credit`;
+      else if (correct) title = selection.includes(letter) ? `Why ${letter} fits` : `Why you needed ${letter}`;
+      else title = `Why ${letter} falls short`;
       const line = label(body, title, option.text);
       if (option.sources.length) {
         line.append(` [${option.sources.map(id => referenceNumbers.get(id)).join(", ")}]`);
@@ -210,7 +217,7 @@
     const panel = byId("tutor-feedback");
     if (!panel) return;
     const version = question.tutorVersion;
-    const requestKey = selection && version ? `${question.id}/${version}` : null;
+    const requestKey = selection && version ? `${question.id}/${version}/${selection.join("")}` : null;
     if (activeQuestion === requestKey) return;
     activeQuestion = requestKey;
     pending?.abort();
