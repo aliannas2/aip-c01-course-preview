@@ -167,13 +167,30 @@
     if (!expireIfNeeded()) updateClock();
   }
 
-  function setQuestionText(stem) {
+  function highlight(node, text, keywords) {
+    if (!keywords?.length) {
+      node.textContent = text;
+      return;
+    }
+    const pattern = new RegExp([...keywords].sort((a, b) => b.length - a.length)
+      .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+    let last = 0;
+    node.replaceChildren();
+    for (const match of text.matchAll(pattern)) {
+      node.append(text.slice(last, match.index), Object.assign(document.createElement("mark"), {textContent: match[0]}));
+      last = match.index + match[0].length;
+    }
+    node.append(text.slice(last));
+  }
+
+  function setQuestionText({stem, keywords}) {
     const sections = stem.replace(/([.!?]) (What solution will meet these requirements\?)$/, "$1\n\n$2").split(/\n\n+/);
     const last = sections.at(-1);
     const hasPrompt = sections.length > 1 && /\?$|\(Choose (?:two|three)\.?\)$/i.test(last);
     const context = byId("question-context");
     context.replaceChildren();
-    byId("question-title").textContent = hasPrompt ? sections.pop() : "Question " + session.ids[session.index];
+    if (hasPrompt) highlight(byId("question-title"), sections.pop(), keywords);
+    else byId("question-title").textContent = "Question " + session.ids[session.index];
     for (const section of sections) {
       const code = section.match(/^```\w*\n([\s\S]+)\n```$/);
       if (code) {
@@ -184,7 +201,7 @@
         context.append(pre);
       } else {
         const paragraph = document.createElement("p");
-        paragraph.textContent = section;
+        highlight(paragraph, section, keywords);
         context.append(paragraph);
       }
     }
@@ -281,7 +298,7 @@
     byId("position").textContent = `Question ${session.index + 1} of ${session.ids.length}`;
     byId("source-number").textContent = `Bank question #${question.id}`;
     byId("instructions").textContent = question.answer.length === 1 ? "Select one answer" : `Select ${question.answer.length} answers`;
-    setQuestionText(question.stem);
+    setQuestionText(question);
     renderChoices(question, selection, reviewed);
 
     feedback.hidden = !reviewed;

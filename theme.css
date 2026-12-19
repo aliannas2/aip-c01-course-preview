@@ -41,6 +41,7 @@
   & :is(.exam-topline,.question-context pre,.discussion-votes,.tutor-feedback,.feedback) { background: var(--base); }
   & .question-context { color: #d7e4f4; }
   & .choice input { accent-color: var(--accent); }
+  & :is(.question-context,.question-title) mark { background: #5b4614; color: #fff4d6; }
   & .lesson-actions a { color: var(--focus); }
   & .choice.correct, & .feedback.good, & #complete-lesson[aria-pressed="true"] { background: var(--success); border-color: #378567; color: var(--ink); }
   & .choice.incorrect, & .clock.urgent, & .feedback.bad { background: var(--danger); border-color: #bc6477; color: var(--ink); }
