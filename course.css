@@ -89,6 +89,46 @@
   #next-lesson { margin-inline-start: 0; }
 }
 
+/* Home page with the exam curriculum */
+.home-link { display: block; margin: 0 0 8px; padding: 10px 9px; border-radius: 8px; color: var(--ink); font-size: .92rem; font-weight: 700; text-decoration: none; }
+.home-link:hover { background: var(--raised,#edf2f8); }
+.home-link[aria-current="page"] { background: var(--active,#fff4e6); color: var(--accent-ink); }
+.course-home { max-width: 1080px; overflow-wrap: anywhere; }
+.home-intro h1 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.35rem); letter-spacing: -.03em; line-height: 1.14; }
+.home-actions { margin-top: 18px; }
+.home-actions a { text-decoration: none; }
+.home-key { margin: 22px 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: 82ch; }
+.home-domains { display: grid; gap: 12px; }
+.home-domain { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.home-domain > summary { display: flex; align-items: center; gap: 10px 20px; padding: 15px 18px; cursor: pointer; list-style: none; }
+.home-domain > summary::-webkit-details-marker { display: none; }
+.home-domain > summary::before { content: "▸"; color: var(--accent-ink); flex: none; }
+.home-domain[open] > summary::before { content: "▾"; }
+.home-domain-name { flex: 1; display: grid; gap: 3px; line-height: 1.35; }
+.home-domain-name small { color: var(--muted); font-size: .85rem; }
+.home-weight { display: grid; gap: 4px; width: 130px; flex: none; color: var(--muted); font-size: .85rem; }
+.home-weight progress { width: 100%; height: 8px; }
+.home-task { padding: 13px 18px 15px; border-top: 1px solid var(--border); }
+.home-task h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-ink); }
+.home-task ul { list-style: none; margin: 0; padding: 0; }
+.home-task li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px 22px; padding: 9px 0; font-size: .92rem; line-height: 1.45; }
+.home-task li + li { border-top: 1px solid var(--border); }
+.home-skill { display: grid; grid-template-columns: 44px minmax(0,1fr); }
+.home-skill-id { color: var(--muted); font-variant-numeric: tabular-nums; }
+.home-links { display: flex; flex-wrap: wrap; align-content: start; gap: 5px 14px; }
+.home-links a { color: var(--focus); text-underline-offset: 3px; }
+.home-links .home-doc { color: var(--muted); }
+.home-gap { color: var(--accent-ink); font-weight: 650; }
+.home-services { display: grid; grid-template-columns: minmax(130px,22%) minmax(0,1fr); gap: 9px 20px; margin: 0; padding: 14px 18px 17px; border-top: 1px solid var(--border); font-size: .92rem; line-height: 1.5; }
+.home-services dt { font-weight: 650; }
+.home-services dd { margin: 0; color: var(--muted); }
+@media (max-width: 680px) {
+  .home-domain > summary { flex-wrap: wrap; }
+  .home-weight { width: calc(100% - 26px); margin-left: 26px; }
+  .home-task li, .home-services { grid-template-columns: 1fr; }
+  .home-links { padding-left: 44px; }
+}
+
 /* Module revision and interactive diagrams */
 .course-views { display: flex; border-bottom: 1px solid var(--border); margin: -4px 0 21px; gap: 20px; }
 .course-views button { border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); padding: 11px 2px; font-weight: 700; }

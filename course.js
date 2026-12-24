@@ -14,7 +14,9 @@
   const player = byId("lesson-player");
   const discussionButton = byId("show-discussions");
   const discussionSection = byId("module-discussions");
-  let revising = new URLSearchParams(location.search).get("view") === "revision";
+  const start = new URLSearchParams(location.search);
+  let revising = start.get("view") === "revision";
+  let home = !moduleIds.has(start.get("module")) && !revising && start.get("study") !== "1";
   let progress = loadProgress();
   let selectedModule = modules.find(module => module.id === new URLSearchParams(location.search).get("module"))
     ?? modules.find(module => module.id === progress.module)
@@ -94,7 +96,7 @@
     moduleList.replaceChildren(...modules.map((module, index) => {
       const done = numberCompleted(module);
       return listButton({
-        style: "module", index, title: module.name, current: module === selectedModule,
+        style: "module", index, title: module.name, current: !home && module === selectedModule,
         done: done === module.videos.length,
         metadata: `${done}/${module.videos.length} lessons · ${module.questions.length} questions`,
         onClick: () => selectModule(module)
@@ -232,7 +234,7 @@
     byId("module-title").textContent = selectedModule.name;
     byId("module-summary").textContent = `${count} lessons · About ${duration(minutes)} · ${questions} quiz questions`;
     byId("module-quiz").href = pathTo("./exam.html", selectedModule);
-    moduleSelect.value = selectedModule.id;
+    moduleSelect.value = home ? "" : selectedModule.id;
     byId("module-skills").replaceChildren(...selectedModule.skills.map(skill => {
       const item = document.createElement("li");
       item.textContent = skill;
@@ -253,14 +255,38 @@
     renderLesson();
   }
 
+  function showPage() {
+    byId("course-home").hidden = !home;
+    byId("module-view").hidden = home;
+    if (home) byId("home-link").setAttribute("aria-current", "page");
+    else byId("home-link").removeAttribute("aria-current");
+  }
+
+  function openHome() {
+    home = true;
+    history.replaceState(null, "", pathTo("./"));
+    showPlayer(selectedLesson);
+    renderModules();
+    moduleSelect.value = "";
+    showHome();
+    byId("home-title").focus();
+  }
+
+  function showHome() {
+    window.renderHome(byId("course-home"), window.AIP_COURSE, {resume: selectedModule, started: Boolean(progress.module), pathTo});
+    showPage();
+  }
+
   function selectModule(module) {
-    if (selectedModule !== module) {
+    if (home || selectedModule !== module) {
+      home = false;
       selectedModule = module;
       selectedLesson = lessonFor(module);
       progress.module = module.id;
       saveProgress();
       history.replaceState(null, "", pathTo("./", module));
       renderModule();
+      showPage();
     }
     byId("module-title").focus();
   }
@@ -275,6 +301,7 @@
     byId("lesson-title").focus();
   }
 
+  moduleSelect.append(new Option("Home · Full curriculum", ""));
   for (const [index, module] of modules.entries()) {
     const option = document.createElement("option");
     option.value = module.id;
@@ -282,7 +309,17 @@
     moduleSelect.append(option);
   }
 
-  moduleSelect.addEventListener("change", () => selectModule(modules.find(module => module.id === moduleSelect.value)));
+  moduleSelect.addEventListener("change", () => {
+    const module = modules.find(entry => entry.id === moduleSelect.value);
+    if (module) selectModule(module);
+    else openHome();
+  });
+  byId("home-link").href = pathTo("./");
+  byId("home-link").addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    openHome();
+  });
   byId("review-filter").addEventListener("click", event => {
     const button = event.currentTarget;
     button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
@@ -304,6 +341,7 @@
   window.AIP_STUDY?.initProgress(window.AIP_COURSE);
   byId("exam-link").hidden = false;
   renderModule();
+  if (home) showHome();
   byId("course-app").hidden = false;
   const target = new URLSearchParams(location.search).get("topic");
   if (revising && target) byId("rev-" + target)?.focus();

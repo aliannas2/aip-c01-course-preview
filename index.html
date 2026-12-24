@@ -6,19 +6,20 @@
   <meta name="description" content="AIP-C01 hands-on lessons and timed module quizzes.">
   <meta name="theme-color" content="#142032">
   <title>AIP-C01 Course Prep</title>
-  <link rel="stylesheet" href="./styles.css?v=98c2723db778">
-  <link rel="stylesheet" href="./course.css?v=98c2723db778">
+  <link rel="stylesheet" href="./styles.css?v=37ecf67ec4bb">
+  <link rel="stylesheet" href="./course.css?v=37ecf67ec4bb">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://82uuiri3yh.execute-api.us-east-1.amazonaws.com https://aip-c01-tutor-673246836485-us-east-1.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; img-src 'self' https://i.ytimg.com">
-  <link rel="stylesheet" href="./theme.css?v=98c2723db778">
-  <script src="./theme.js?v=98c2723db778"></script>
-  <script defer src="./revision.js?v=98c2723db778"></script>
+  <link rel="stylesheet" href="./theme.css?v=37ecf67ec4bb">
+  <script src="./theme.js?v=37ecf67ec4bb"></script>
+  <script defer src="./revision.js?v=37ecf67ec4bb"></script>
+  <script defer src="./home.js?v=37ecf67ec4bb"></script>
   <script defer src="./discussion.js"></script>
-  <script defer src="./tutor-settings.js?v=98c2723db778"></script>
-  <script defer src="./tutor.js?v=98c2723db778"></script>
-  <script defer src="./study.js?v=98c2723db778"></script>
-  <script defer src="./share-loader.js?v=98c2723db778"></script>
+  <script defer src="./tutor-settings.js?v=37ecf67ec4bb"></script>
+  <script defer src="./tutor.js?v=37ecf67ec4bb"></script>
+  <script defer src="./study.js?v=37ecf67ec4bb"></script>
+  <script defer src="./share-loader.js?v=37ecf67ec4bb"></script>
 </head>
 <body>
   <header class="site-header">
@@ -45,6 +46,7 @@
         <p id="overall-progress"></p>
         <progress id="overall-bar" aria-label="Course video progress"></progress>
       </div>
+      <a id="home-link" class="home-link">Home · Full curriculum</a>
       <ol id="module-list" class="module-list"></ol>
     </aside>
 
@@ -53,6 +55,8 @@
         <label for="module-select">Course module</label>
         <div class="select-wrap"><select id="module-select"></select></div>
       </div>
+      <section id="course-home" class="course-home" aria-labelledby="home-title" hidden></section>
+      <div id="module-view">
       <section class="module-header" aria-labelledby="module-title">
         <div>
           <p id="module-label" class="module-label"></p>
@@ -125,6 +129,7 @@
         <button type="button" id="review-filter" aria-pressed="false" class="button button-secondary" hidden>Tutor reviews</button>
         <div id="module-threads"></div>
       </section>
+      </div>
     </main>
   </div>
 </body>

@@ -14,6 +14,7 @@
     part1: "Part 1",
     part2: "Part 2",
     part3: "Part 3",
+    part4: "Part 4",
     missed: "Missed questions"
   };
   const storageKey = config.storageKey ?? "aip-c01-practice-v1";
